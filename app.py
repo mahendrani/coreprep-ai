@@ -9,7 +9,8 @@ st.set_page_config(page_title="CorePrep AI", layout="wide")
 
 # Safe JSON Loader with fallback warnings
 def load_subject_pool(subject_file):
-    filepath = os.path.join("questions", subject_file)
+    app_dir = os.path.dirname(os.path.abspath(__file__))
+    filepath = os.path.join(app_dir, "questions", subject_file)
     try:
         with open(filepath, "r") as f:
             data = json.load(f)
